@@ -55,20 +55,22 @@
   .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px}
   .modal[hidden]{display:none}
   .backdrop{position:absolute;inset:0;background:rgba(16,24,40,.58)}
-  .sheet{position:relative;width:min(560px,100%);max-height:92dvh;overflow:auto;background:var(--panel);border-radius:22px;box-shadow:0 24px 70px rgba(16,24,40,.28)}
+  .sheet{position:relative;width:min(560px,100%);max-height:92dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border-radius:22px;box-shadow:0 24px 70px rgba(16,24,40,.28)}
   .modal-cover{aspect-ratio:16/10;display:grid;place-items:center;color:#fff;font-weight:800;text-align:center;background:#fff}
   .modal-cover img{width:100%;height:100%;object-fit:cover;display:block}
-  .modal-body{padding:20px}
+  .modal-body{padding:20px;overflow-y:auto}
   .modal-body h2{margin:0 0 10px;font-size:26px;line-height:1.2}
   .modal-body p{margin:0 0 16px;color:var(--mut);line-height:1.65;white-space:pre-line}
-  .game-info{margin:0 0 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .game-info{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .game-info div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 14px;background:var(--panel)}
   .game-info div+div{border-top:1px solid var(--line)}
   .game-info dt{color:var(--mut);font-weight:700}
   .game-info dd{margin:0;line-height:1.5}
   .game-info a{color:var(--blue);font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
   @media(max-width:560px){.game-info div{grid-template-columns:118px 1fr}}
-  .download-btn{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:14px;padding:14px 16px}
+  .download-bar{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
+  .download-btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:14px;padding:14px 10px;line-height:1.25}
+  .download-btn.extra{background:#fff;color:var(--blue);border:2px solid var(--blue)}
   .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(16,24,40,.72);color:#fff;font:inherit;font-size:22px;line-height:1;cursor:pointer}
   footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
   @media(max-width:560px){.menu{display:none}.grid{gap:10px}.card{border-radius:14px}}
@@ -115,7 +117,10 @@
       <h2 id="modal-title"></h2>
       <p id="modal-description"></p>
       <dl class="game-info" id="modal-info"></dl>
-      <a class="download-btn" id="modal-download" href="#">Download</a>
+    </div>
+    <div class="download-bar">
+      <a class="download-btn" id="modal-download" href="#">Download Game</a>
+      <a class="download-btn extra" id="modal-download-extra" href="#">Download File Tambahan</a>
     </div>
   </section>
 </div>
@@ -147,7 +152,7 @@
       heading: 'Download <span>Game</span>',
       lead: "Cari game, lalu klik cover-nya untuk melihat keterangan dan link download.",
       searchPlaceholder: "Cari game...", searchLabel: "Cari game", gameList: "Daftar game",
-      empty: "Game tidak ditemukan.", download: "Download", close: "Tutup",
+      empty: "Game tidak ditemukan.", download: "Download Game", downloadExtra: "Download File Tambahan", close: "Tutup",
       infoSource: "Sumber project", infoPlatform: "Platform", infoSize: "Ukuran file", infoMinimum: "Minimum spesifikasi",
       viewDetails: "Lihat keterangan ", cover: "Cover Game "
     },
@@ -156,7 +161,7 @@
       heading: 'Download <span>Games</span>',
       lead: "Find a game, then click its cover to see the details and download link.",
       searchPlaceholder: "Search games...", searchLabel: "Search games", gameList: "Game list",
-      empty: "No games found.", download: "Download", close: "Close",
+      empty: "No games found.", download: "Download Game", downloadExtra: "Download Extra File", close: "Close",
       infoSource: "Project source", infoPlatform: "Platform", infoSize: "File size", infoMinimum: "Minimum specifications",
       viewDetails: "View details for ", cover: "Game Cover "
     },
@@ -165,7 +170,7 @@
       heading: 'Baixar <span>Jogos</span>',
       lead: "Encontre um jogo e clique na capa para ver os detalhes e o link de download.",
       searchPlaceholder: "Buscar jogos...", searchLabel: "Buscar jogos", gameList: "Lista de jogos",
-      empty: "Nenhum jogo encontrado.", download: "Baixar", close: "Fechar",
+      empty: "Nenhum jogo encontrado.", download: "Baixar Jogo", downloadExtra: "Baixar Arquivo Extra", close: "Fechar",
       infoSource: "Fonte do projeto", infoPlatform: "Plataforma", infoSize: "Tamanho do arquivo", infoMinimum: "Especificações mínimas",
       viewDetails: "Ver detalhes de ", cover: "Capa do Jogo "
     },
@@ -174,7 +179,7 @@
       heading: 'I-download ang <span>Mga Laro</span>',
       lead: "Hanapin ang laro, pagkatapos i-click ang cover nito para makita ang detalye at link ng download.",
       searchPlaceholder: "Maghanap ng laro...", searchLabel: "Maghanap ng laro", gameList: "Listahan ng mga laro",
-      empty: "Walang nahanap na laro.", download: "I-download", close: "Isara",
+      empty: "Walang nahanap na laro.", download: "I-download ang Laro", downloadExtra: "I-download ang Extra File", close: "Isara",
       infoSource: "Pinagmulan ng project", infoPlatform: "Platform", infoSize: "Laki ng file", infoMinimum: "Minimum na espesipikasyon",
       viewDetails: "Tingnan ang detalye ng ", cover: "Cover ng Laro "
     }
@@ -195,6 +200,7 @@
   const modalDescription = document.getElementById("modal-description");
   const modalInfo = document.getElementById("modal-info");
   const modalDownload = document.getElementById("modal-download");
+  const modalDownloadExtra = document.getElementById("modal-download-extra");
   const modalClose = document.getElementById("modal-close");
   let lastFocused = null;
   const langButtons = document.querySelectorAll("[data-lang]");
@@ -243,6 +249,7 @@
     modalDescription.style.display = modalDescription.textContent ? "" : "none";
     renderGameInfo(game);
     modalDownload.href = game.download || "#";
+    modalDownloadExtra.href = game.downloadExtra || "#";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     modalClose.focus();
@@ -315,6 +322,7 @@
     grid.setAttribute("aria-label", t.gameList);
     empty.textContent = t.empty;
     modalDownload.textContent = t.download;
+    modalDownloadExtra.textContent = t.downloadExtra;
     modalClose.setAttribute("aria-label", t.close);
     langButtons.forEach(function (button) {
       const active = button.dataset.lang === lang;
