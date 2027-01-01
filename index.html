@@ -125,13 +125,13 @@
   // description untuk keterangan di menu sesudah cover diklik, download untuk link tombol Download.
   const games = [
     { name: "MotoGP26", cover: "motogp26.jpg",
-      description: { id: "Keterangan MotoGP26 belum diisi.", en: "The MotoGP26 description has not been added yet.", pt: "A descrição do MotoGP26 ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng MotoGP26." },
+      description: { id: "", en: "", pt: "", fil: "" },
       source: { id: "Mod game Java MotoGP, berjalan native di Android", en: "MotoGP Java game mod, running natively on Android", pt: "Mod do jogo Java MotoGP, executado nativamente no Android", fil: "Mod ng MotoGP Java game, tumatakbo nang native sa Android" },
       platform: "Android", size: "8,7 MB",
       minimum: { id: "Android 11 ke atas", en: "Android 11 or newer", pt: "Android 11 ou mais recente", fil: "Android 11 pataas" },
       download: "#" },
     { name: "CoDMW Native", cover: "codmw-native.jpg",
-      description: { id: "Keterangan CoDMW Native belum diisi.", en: "The CoDMW Native description has not been added yet.", pt: "A descrição do CoDMW Native ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng CoDMW Native." },
+      description: { id: "", en: "", pt: "", fil: "" },
       source: { id: "Port recomp Call of Duty: Modern Warfare 3, base GitHub resmi v0.1.23", en: "Call of Duty: Modern Warfare 3 recomp port, official GitHub v0.1.23 base", pt: "Port recomp de Call of Duty: Modern Warfare 3, base oficial v0.1.23 do GitHub", fil: "Recomp port ng Call of Duty: Modern Warfare 3, opisyal na GitHub v0.1.23 base" },
       platform: "Android", size: "20,4 MB",
       minimum: { id: "Android 12 ke atas, GPU Vulkan (teruji di Helio G99 / Mali-G57)", en: "Android 12 or newer, Vulkan GPU (tested on Helio G99 / Mali-G57)", pt: "Android 12 ou mais recente, GPU Vulkan (testado no Helio G99 / Mali-G57)", fil: "Android 12 pataas, Vulkan GPU (nasubukan sa Helio G99 / Mali-G57)" },
@@ -231,6 +231,7 @@
     }
     modalTitle.textContent = game.name;
     modalDescription.textContent = (game.description && (game.description[currentLang] || game.description.id)) || "";
+    modalDescription.style.display = modalDescription.textContent ? "" : "none";
     renderGameInfo(game);
     modalDownload.href = game.download || "#";
     modal.hidden = false;
@@ -323,6 +324,7 @@
     if (currentGame && !modal.hidden) {
       const game = currentGame.game;
       modalDescription.textContent = (game.description && (game.description[lang] || game.description.id)) || "";
+      modalDescription.style.display = modalDescription.textContent ? "" : "none";
       renderGameInfo(game);
     }
   }
