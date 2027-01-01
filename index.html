@@ -16,7 +16,7 @@
   nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0 24px}
   .nav-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .lang{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:0 4px 14px rgba(16,24,40,.05)}
-  .lang button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:800;border-radius:999px;padding:6px 9px;cursor:pointer}
+  .lang button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:19px;line-height:1;border-radius:999px;padding:6px 8px;cursor:pointer}
   .lang button.active{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800}
   .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#fff;font-weight:900}
@@ -57,10 +57,10 @@
     <div class="nav-right">
       <div class="menu"><a href="#game" id="nav-game">Game</a><a href="#kontak" id="nav-contact">Kontak</a></div>
       <div class="lang" role="group" aria-label="Pilih bahasa">
-        <button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
-        <button type="button" data-lang="en" aria-label="English">EN</button>
-        <button type="button" data-lang="pt" aria-label="Português do Brasil">PT-BR</button>
-        <button type="button" data-lang="fil" aria-label="Wikang Filipino">FIL</button>
+        <button type="button" data-lang="id" aria-label="Bahasa Indonesia" title="Bahasa Indonesia">🇮🇩</button>
+        <button type="button" data-lang="en" aria-label="English" title="English">🇺🇸</button>
+        <button type="button" data-lang="pt" aria-label="Português do Brasil" title="Português do Brasil">🇧🇷</button>
+        <button type="button" data-lang="fil" aria-label="Wikang Filipino" title="Wikang Filipino">🇵🇭</button>
       </div>
     </div>
   </nav>
