@@ -60,6 +60,7 @@
         <button type="button" data-lang="id" aria-label="Bahasa Indonesia">ID</button>
         <button type="button" data-lang="en" aria-label="English">EN</button>
         <button type="button" data-lang="pt" aria-label="Português do Brasil">PT-BR</button>
+        <button type="button" data-lang="fil" aria-label="Wikang Filipino">FIL</button>
       </div>
     </div>
   </nav>
@@ -96,7 +97,7 @@
   // name dipakai untuk pencarian dan label kecil, cover untuk gambar full kotak,
   // description untuk keterangan di menu sesudah cover diklik, download untuk link tombol Download.
   const games = [
-    { name: "MotoGP26", cover: "motogp26.jpg", description: { id: "Keterangan MotoGP26 belum diisi.", en: "The MotoGP26 description has not been added yet.", pt: "A descrição do MotoGP26 ainda não foi adicionada." }, download: "#" }
+    { name: "MotoGP26", cover: "motogp26.jpg", description: { id: "Keterangan MotoGP26 belum diisi.", en: "The MotoGP26 description has not been added yet.", pt: "A descrição do MotoGP26 ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng MotoGP26." }, download: "#" }
   ];
 
 
@@ -124,6 +125,14 @@
       searchPlaceholder: "Buscar jogos...", searchLabel: "Buscar jogos", gameList: "Lista de jogos",
       empty: "Nenhum jogo encontrado.", download: "Baixar", close: "Fechar",
       viewDetails: "Ver detalhes de ", cover: "Capa do Jogo "
+    },
+    fil: {
+      htmlLang: "fil", title: "DanLife Game — I-download ang Mga Laro", navGame: "Mga Laro", navContact: "Makipag-ugnayan",
+      heading: 'I-download ang <span>Mga Laro</span>',
+      lead: "Hanapin ang laro, pagkatapos i-click ang cover nito para makita ang detalye at link ng download.",
+      searchPlaceholder: "Maghanap ng laro...", searchLabel: "Maghanap ng laro", gameList: "Listahan ng mga laro",
+      empty: "Walang nahanap na laro.", download: "I-download", close: "Isara",
+      viewDetails: "Tingnan ang detalye ng ", cover: "Cover ng Laro "
     }
   };
   let currentLang = "id";
