@@ -60,7 +60,13 @@
   .modal-cover img{width:100%;height:100%;object-fit:cover;display:block}
   .modal-body{padding:20px}
   .modal-body h2{margin:0 0 10px;font-size:26px;line-height:1.2}
-  .modal-body p{margin:0 0 20px;color:var(--mut);line-height:1.65;white-space:pre-line}
+  .modal-body p{margin:0 0 16px;color:var(--mut);line-height:1.65;white-space:pre-line}
+  .game-info{margin:0 0 20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .game-info div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 14px;background:var(--panel)}
+  .game-info div+div{border-top:1px solid var(--line)}
+  .game-info dt{color:var(--mut);font-weight:700}
+  .game-info dd{margin:0;line-height:1.5}
+  @media(max-width:560px){.game-info div{grid-template-columns:118px 1fr}}
   .download-btn{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:14px;padding:14px 16px}
   .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(16,24,40,.72);color:#fff;font:inherit;font-size:22px;line-height:1;cursor:pointer}
   footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
@@ -107,6 +113,7 @@
     <div class="modal-body">
       <h2 id="modal-title"></h2>
       <p id="modal-description"></p>
+      <dl class="game-info" id="modal-info"></dl>
       <a class="download-btn" id="modal-download" href="#">Download</a>
     </div>
   </section>
@@ -117,8 +124,18 @@
   // name dipakai untuk pencarian dan label kecil, cover untuk gambar full kotak,
   // description untuk keterangan di menu sesudah cover diklik, download untuk link tombol Download.
   const games = [
-    { name: "MotoGP26", cover: "motogp26.jpg", description: { id: "Keterangan MotoGP26 belum diisi.", en: "The MotoGP26 description has not been added yet.", pt: "A descrição do MotoGP26 ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng MotoGP26." }, download: "#" },
-    { name: "CoDMW Native", cover: "codmw-native.jpg", description: { id: "Keterangan CoDMW Native belum diisi.", en: "The CoDMW Native description has not been added yet.", pt: "A descrição do CoDMW Native ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng CoDMW Native." }, download: "#" }
+    { name: "MotoGP26", cover: "motogp26.jpg",
+      description: { id: "Keterangan MotoGP26 belum diisi.", en: "The MotoGP26 description has not been added yet.", pt: "A descrição do MotoGP26 ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng MotoGP26." },
+      source: { id: "Mod game Java (J2ME) MotoGP, dijalankan lewat J2ME Loader", en: "MotoGP Java (J2ME) game mod, running through J2ME Loader", pt: "Mod do jogo Java (J2ME) MotoGP, executado pelo J2ME Loader", fil: "Mod ng MotoGP Java (J2ME) game, pinapatakbo sa J2ME Loader" },
+      platform: "Android", size: "8,7 MB",
+      minimum: { id: "Android 11 ke atas", en: "Android 11 or newer", pt: "Android 11 ou mais recente", fil: "Android 11 pataas" },
+      download: "#" },
+    { name: "CoDMW Native", cover: "codmw-native.jpg",
+      description: { id: "Keterangan CoDMW Native belum diisi.", en: "The CoDMW Native description has not been added yet.", pt: "A descrição do CoDMW Native ainda não foi adicionada.", fil: "Hindi pa naidaragdag ang paglalarawan ng CoDMW Native." },
+      source: { id: "Port recomp Call of Duty: Modern Warfare 3, base GitHub resmi v0.1.23", en: "Call of Duty: Modern Warfare 3 recomp port, official GitHub v0.1.23 base", pt: "Port recomp de Call of Duty: Modern Warfare 3, base oficial v0.1.23 do GitHub", fil: "Recomp port ng Call of Duty: Modern Warfare 3, opisyal na GitHub v0.1.23 base" },
+      platform: "Android", size: "20,4 MB",
+      minimum: { id: "Android 8 ke atas, GPU Vulkan (teruji di Helio G99 / Mali-G57)", en: "Android 8 or newer, Vulkan GPU (tested on Helio G99 / Mali-G57)", pt: "Android 8 ou mais recente, GPU Vulkan (testado no Helio G99 / Mali-G57)", fil: "Android 8 pataas, Vulkan GPU (nasubukan sa Helio G99 / Mali-G57)" },
+      download: "#" }
   ];
 
 
@@ -129,6 +146,7 @@
       lead: "Cari game, lalu klik cover-nya untuk melihat keterangan dan link download.",
       searchPlaceholder: "Cari game...", searchLabel: "Cari game", gameList: "Daftar game",
       empty: "Game tidak ditemukan.", download: "Download", close: "Tutup",
+      infoSource: "Sumber project", infoPlatform: "Platform", infoSize: "Ukuran file", infoMinimum: "Minimum spesifikasi",
       viewDetails: "Lihat keterangan ", cover: "Cover Game "
     },
     en: {
@@ -137,6 +155,7 @@
       lead: "Find a game, then click its cover to see the details and download link.",
       searchPlaceholder: "Search games...", searchLabel: "Search games", gameList: "Game list",
       empty: "No games found.", download: "Download", close: "Close",
+      infoSource: "Project source", infoPlatform: "Platform", infoSize: "File size", infoMinimum: "Minimum specifications",
       viewDetails: "View details for ", cover: "Game Cover "
     },
     pt: {
@@ -145,6 +164,7 @@
       lead: "Encontre um jogo e clique na capa para ver os detalhes e o link de download.",
       searchPlaceholder: "Buscar jogos...", searchLabel: "Buscar jogos", gameList: "Lista de jogos",
       empty: "Nenhum jogo encontrado.", download: "Baixar", close: "Fechar",
+      infoSource: "Fonte do projeto", infoPlatform: "Plataforma", infoSize: "Tamanho do arquivo", infoMinimum: "Especificações mínimas",
       viewDetails: "Ver detalhes de ", cover: "Capa do Jogo "
     },
     fil: {
@@ -153,6 +173,7 @@
       lead: "Hanapin ang laro, pagkatapos i-click ang cover nito para makita ang detalye at link ng download.",
       searchPlaceholder: "Maghanap ng laro...", searchLabel: "Maghanap ng laro", gameList: "Listahan ng mga laro",
       empty: "Walang nahanap na laro.", download: "I-download", close: "Isara",
+      infoSource: "Pinagmulan ng project", infoPlatform: "Platform", infoSize: "Laki ng file", infoMinimum: "Minimum na espesipikasyon",
       viewDetails: "Tingnan ang detalye ng ", cover: "Cover ng Laro "
     }
   };
@@ -170,12 +191,31 @@
   const modalCover = document.getElementById("modal-cover");
   const modalTitle = document.getElementById("modal-title");
   const modalDescription = document.getElementById("modal-description");
+  const modalInfo = document.getElementById("modal-info");
   const modalDownload = document.getElementById("modal-download");
   const modalClose = document.getElementById("modal-close");
   let lastFocused = null;
   const langButtons = document.querySelectorAll("[data-lang]");
   const langBox = document.querySelector(".lang");
   const langCurrent = document.getElementById("lang-current");
+
+  function renderGameInfo(game) {
+    const t = translations[currentLang];
+    const infoRows = [
+      [t.infoSource, game.source && (game.source[currentLang] || game.source.id)],
+      [t.infoPlatform, game.platform],
+      [t.infoSize, game.size],
+      [t.infoMinimum, game.minimum && (game.minimum[currentLang] || game.minimum.id)]
+    ];
+    modalInfo.innerHTML = "";
+    infoRows.forEach(function (row) {
+      if (!row[1]) return;
+      const wrap = document.createElement("div");
+      const dt = document.createElement("dt"); dt.textContent = row[0];
+      const dd = document.createElement("dd"); dd.textContent = row[1];
+      wrap.appendChild(dt); wrap.appendChild(dd); modalInfo.appendChild(wrap);
+    });
+  }
 
   function openGame(game, index) {
     currentGame = { game: game, index: index };
@@ -191,6 +231,7 @@
     }
     modalTitle.textContent = game.name;
     modalDescription.textContent = (game.description && (game.description[currentLang] || game.description.id)) || "";
+    renderGameInfo(game);
     modalDownload.href = game.download || "#";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
@@ -282,6 +323,7 @@
     if (currentGame && !modal.hidden) {
       const game = currentGame.game;
       modalDescription.textContent = (game.description && (game.description[lang] || game.description.id)) || "";
+      renderGameInfo(game);
     }
   }
 
