@@ -70,7 +70,8 @@
   @media(max-width:560px){.game-info div{grid-template-columns:118px 1fr}}
   .download-bar{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line)}
   .download-btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:14px;padding:14px 10px;line-height:1.25}
-  .download-btn.extra{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+  .download-bar.single{grid-template-columns:1fr}
+  .download-btn.extra{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0}
   .close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(16,24,40,.72);color:#fff;font:inherit;font-size:22px;line-height:1;cursor:pointer}
   footer{margin-top:30px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
   @media(max-width:560px){.menu{display:none}.grid{gap:10px}.card{border-radius:14px}}
@@ -135,14 +136,14 @@
       source: { id: "Mod game Java MotoGP, berjalan native di Android", en: "MotoGP Java game mod, running natively on Android", pt: "Mod do jogo Java MotoGP, executado nativamente no Android", fil: "Mod ng MotoGP Java game, tumatakbo nang native sa Android" },
       platform: "Android", size: "8,7 MB",
       minimum: { id: "Android 5.0 ke atas", en: "Android 5.0 or newer", pt: "Android 5.0 ou mais recente", fil: "Android 5.0 pataas" },
-      download: "#" },
+      download: "#", downloadExtra: null },
     { name: "CoDMW3 Native", cover: "codmw-native.jpg",
       description: { id: "", en: "", pt: "", fil: "" },
       sourceLink: "https://github.com/yassinsolim/mw3-recomp",
       source: { id: "Port recomp Call of Duty: Modern Warfare 3, base GitHub resmi v0.1.23", en: "Call of Duty: Modern Warfare 3 recomp port, official GitHub v0.1.23 base", pt: "Port recomp de Call of Duty: Modern Warfare 3, base oficial v0.1.23 do GitHub", fil: "Recomp port ng Call of Duty: Modern Warfare 3, opisyal na GitHub v0.1.23 base" },
       platform: "Android", size: "20,4 MB",
       minimum: { id: "Android 12 ke atas, GPU Vulkan (teruji di Helio G99 / Mali-G57)", en: "Android 12 or newer, Vulkan GPU (tested on Helio G99 / Mali-G57)", pt: "Android 12 ou mais recente, GPU Vulkan (testado no Helio G99 / Mali-G57)", fil: "Android 12 pataas, Vulkan GPU (nasubukan sa Helio G99 / Mali-G57)" },
-      download: "#" }
+      download: "#", downloadExtra: "#" }
   ];
 
 
@@ -201,6 +202,7 @@
   const modalInfo = document.getElementById("modal-info");
   const modalDownload = document.getElementById("modal-download");
   const modalDownloadExtra = document.getElementById("modal-download-extra");
+  const downloadBar = document.querySelector(".download-bar");
   const modalClose = document.getElementById("modal-close");
   let lastFocused = null;
   const langButtons = document.querySelectorAll("[data-lang]");
@@ -250,6 +252,8 @@
     renderGameInfo(game);
     modalDownload.href = game.download || "#";
     modalDownloadExtra.href = game.downloadExtra || "#";
+    modalDownloadExtra.style.display = game.downloadExtra ? "" : "none";
+    downloadBar.classList.toggle("single", !game.downloadExtra);
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     modalClose.focus();
