@@ -27,14 +27,14 @@
   nav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0 24px}
   .nav-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .lang{position:relative;margin-left:auto}
-  .lang-current{display:flex;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 8px;box-shadow:0 4px 14px rgba(16,24,40,.05);cursor:pointer;font:inherit;color:var(--mut)}
+  .lang-current{display:flex;align-items:center;gap:5px;background:transparent;border:0;border-radius:0;padding:5px 2px;box-shadow:none;cursor:pointer;font:inherit;color:var(--mut)}
   .lang-current .chevron{font-size:11px;line-height:1}
-  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;display:none;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:5px;box-shadow:0 16px 40px rgba(16,24,40,.16)}
+  .lang-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;display:none;flex-direction:column;gap:6px;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
   .lang.open .lang-menu{display:flex}
   .lang button{border:0;background:transparent;color:var(--mut);font:inherit;line-height:1;border-radius:999px;padding:5px 6px;cursor:pointer}
   .flag{display:block;width:28px;height:19px;border-radius:0;overflow:hidden;box-shadow:0 0 0 1px rgba(16,24,40,.18)}
   .flag svg{display:block;width:100%;height:100%}
-  .lang button.active{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff}
+  .lang button.active{background:transparent;color:var(--mut)}
   .logo{display:flex;align-items:center;gap:10px;font-weight:800}
   .mark{width:34px;height:34px;border-radius:7px;object-fit:cover;display:block}
   .menu{display:flex;gap:18px;color:var(--mut);font-size:14px}.menu a{color:inherit;text-decoration:none}
